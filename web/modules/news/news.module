@@ -1,0 +1,112 @@
+<?php
+
+use Drupal\Core\Template\Attribute;
+use Drupal\file\Entity\File;
+use Drupal\taxonomy\Entity\Term;
+
+/**
+ * @file
+ * Primary module hooks for News module.
+ */
+
+
+
+/**
+ * Prepares variables for views-style-news-slider.html.twig template.
+ */
+function template_preprocess_views_style_news_slider(array &$variables): void {
+  $view = $variables['view'];
+  $options = $view->style_plugin->options;
+  $i = 0;
+  
+  foreach ($variables['rows'] as $id => $row) {
+	  $i++;
+	  $fieldItems = $row['#row']->_entity->get('field_sliderimage');
+	   foreach ($fieldItems as $item) {
+		   $fileId = $item->target_id;
+      // dump($fileId);
+		  // echo $fileId;
+	   }
+	   $file = File::load($fileId);
+   
+	   $uri = $file->getFileUri();
+     
+	   $realPath = \Drupal::service('file_system')->realpath($uri);
+      
+	   $path = str_replace($_SERVER['DOCUMENT_ROOT'] . '/', '', $realPath);
+     // dump($path);
+	   $variables['rows'][$id]['title'] = $row['#row']->_entity->getTitle();
+	   $variables['rows'][$id]['url'] = $path;
+	  // $variables['rows'][$id]['url'] = $path;s
+  }
+  
+  
+  
+}
+
+
+
+/**
+ * Prepares variables for views-style-news-rightslider.html.twig template.
+ */
+function template_preprocess_views_style_news_rightslider(array &$variables): void {
+	 $view = $variables['view'];
+  $options = $view->style_plugin->options;
+  $i = 0;
+  
+  foreach ($variables['rows'] as $id => $row) {
+	  $i++;
+	  $fieldItems = $row['#row']->_entity->get('field_sliderimage');
+	   foreach ($fieldItems as $item) {
+		   $fileId = $item->target_id;
+      // dump($fileId);
+		  // echo $fileId;
+	   }
+	   $file = File::load($fileId);
+   
+	   $uri = $file->getFileUri();
+     
+	   $realPath = \Drupal::service('file_system')->realpath($uri);
+      
+	   $path = str_replace($_SERVER['DOCUMENT_ROOT'] . '/', '', $realPath);
+     // dump($path);
+	   $variables['rows'][$id]['title'] = $row['#row']->_entity->getTitle();
+	   $variables['rows'][$id]['url'] = $path;
+	  // $variables['rows'][$id]['url'] = $path;s
+  }
+  
+  
+}
+
+
+
+/**
+ * Prepares variables for views-style-news-featuredslider.html.twig template.
+ */
+function template_preprocess_views_style_news_featuredslider(array &$variables): void {
+  
+   $view = $variables['view'];
+  $options = $view->style_plugin->options;
+  $i = 0;
+  
+  foreach ($variables['rows'] as $id => $row) {
+	  $i++;
+	  $fieldItems = $row['#row']->_entity->get('field_sliderimage');
+	   foreach ($fieldItems as $item) {
+		   $fileId = $item->target_id;
+      // dump($fileId);
+		  // echo $fileId;
+	   }
+	   $file = File::load($fileId);
+   
+	   $uri = $file->getFileUri();
+     
+	   $realPath = \Drupal::service('file_system')->realpath($uri);
+      
+	   $path = str_replace($_SERVER['DOCUMENT_ROOT'] . '/', '', $realPath);
+     // dump($path);
+	   $variables['rows'][$id]['title'] = $row['#row']->_entity->getTitle();
+	   $variables['rows'][$id]['url'] = $path;
+	  // $variables['rows'][$id]['url'] = $path;s
+  }
+}
